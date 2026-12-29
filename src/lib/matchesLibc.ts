@@ -39,14 +39,14 @@ function run(packageName: string): boolean {
 type matchesLibcFunction = (packageName: string) => boolean;
 
 // spawnOptions: false - no node/npm spawn (library call only)
-const worker = (major >= 4 ? run : bindSync('>=4', workerPath, { spawnOptions: false })) as matchesLibcFunction;
+const worker = (major >= 8 ? run : bindSync('>=8', workerPath, { spawnOptions: false })) as matchesLibcFunction;
 
 /**
  * Check if a package name's libc suffix matches the system's libc.
  * Only relevant for Linux - returns true for all other platforms.
  *
- * On modern Node (>= 4), uses detect-libc directly.
- * On old Node (0.x), calls this same file via function-exec-sync.
+ * On modern Node (>= 8), uses detect-libc directly.
+ * On old Node (< 8), calls this same file via function-exec-sync.
  *
  * @example
  * matchesLibc('@swc/core-linux-x64-gnu')   // true on glibc systems

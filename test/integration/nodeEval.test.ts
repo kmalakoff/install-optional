@@ -15,14 +15,7 @@ const minor = +nodeVersion[1];
 const canImportESM = major > 13 || (major === 13 && minor >= 2) || (major === 12 && minor >= 17);
 
 function expectedValue(callback: (err: Error | null, value?: string) => void) {
-  // the libc lookup only runs on Linux, so the platform is pinned to reach it from any host (detect-libc needs Node 8)
-  const platform = process.platform;
-  if (major >= 8) Object.defineProperty(process, 'platform', { value: 'linux' });
-  try {
-    callback(null, String(matchesLibc('pkg-musl')));
-  } finally {
-    Object.defineProperty(process, 'platform', { value: platform });
-  }
+  callback(null, String(matchesLibc('pkg-musl')));
 }
 
 function evalScript(script: string, cwd: string, callback: (err?: Error) => void, cleanup?: () => void) {
@@ -43,10 +36,9 @@ function evalScript(script: string, cwd: string, callback: (err?: Error) => void
   });
 }
 
-const BODY = "if (+process.versions.node.split('.')[0] >= 8) Object.defineProperty(process, 'platform', { value: 'linux' }); console.log(m.matchesLibc('pkg-musl'));";
+const BODY = "console.log(m.matchesLibc('pkg-musl'));";
 
-// matchesLibc loads detect-libc on Linux, and detect-libc needs Node 8; Node below 4 runs it in a worker on a newer Node
-(major >= 4 && major < 8 ? describe.skip : describe)('node -e', () => {
+describe('node -e', () => {
   it('cjs build by name', (done) => {
     evalScript(`var m = require('install-optional'); ${BODY}`, root, done);
   });
