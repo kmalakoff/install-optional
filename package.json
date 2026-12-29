@@ -1,6 +1,6 @@
 {
   "name": "install-optional",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "description": "Install and remove optional dependencies",
   "keywords": [
     "install",
