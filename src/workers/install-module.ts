@@ -16,7 +16,7 @@ type WorkerCallback = (err?: Error | null, result?: unknown) => void;
 type ExecFn = (options: unknown, workerPath: string, installString: string, nodeModules: string) => unknown;
 
 // Worker MUST always load from dist/cjs/ for old Node compatibility
-const workerPath = path.join(__dirname, '..', '..', 'cjs', 'workers', 'installModule.js');
+const workerPath = path.join(__dirname, '..', '..', 'cjs', 'workers', 'install-module.js');
 
 let execPath: string | null = null;
 let functionExec: ExecFn | null = null; // break dependencies

@@ -8,7 +8,7 @@ import url from 'url';
 const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
 const __dirname = path.dirname(typeof __filename !== 'undefined' && __filename !== global.__filename ? __filename : url.fileURLToPath(import.meta.url));
 const major = +process.versions.node.split('.')[0];
-const workerPath = path.join(__dirname, '..', '..', 'cjs', 'lib', 'matchesLibc.js');
+const workerPath = path.join(__dirname, '..', '..', 'cjs', 'lib', 'matches-libc.js');
 
 let detectLibc: { familySync: () => string | null } | null = null;
 

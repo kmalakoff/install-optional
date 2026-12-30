@@ -1,6 +1,6 @@
-export { default as installSync } from './installSync.ts';
-export { default as matchesLibc } from './lib/matchesLibc.ts';
-export { default as removeSync } from './removeSync.ts';
+export { default as installSync } from './install-sync.ts';
+export { default as matchesLibc } from './lib/matches-libc.ts';
+export { default as removeSync } from './remove-sync.ts';
 export type * from './types.ts';
 
 import type { InstallCallback, InstallOptions } from './types.ts';
